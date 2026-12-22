@@ -1,0 +1,500 @@
+<!doctype html><html><head><meta charset="utf-8"><title>BDC Credit Monitor</title>
+<meta name="description" content="What your private credit fund is worth, whether you can get your money out, and where lenders disagree about the same loans. Plain-English tracking of 12 listed and 8 non-traded BDCs, built from SEC filings.">
+<meta property="og:title" content="BDC Credit Monitor">
+<meta property="og:description" content="Redemption queues, report cards and loan-level marks for 20 BDCs, updated daily from SEC filings.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d5d7a'/%3E%3Cpath d='M7 22l6-7 5 4 7-9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one long analyst's page with a sticky section bar. Retail questions first (can I get out? is my fund OK?), loan-level evidence after. */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --ink:#15212b; --muted:#5b6b78; --rule:#d9e0e6; --tint:#e9eef2;
+  --accent:#1d5d7a; --accent-soft:#d6e6ee;
+  --bad:#b3372b; --bad-soft:#f6dedb; --warn:#9a6a08; --warn-soft:#f5ead0; --good:#2f7a4c; --good-soft:#dcefe3;
+  --line-dim:#b7c3cc; --price-nav:#15212b; --price-bid:#b3372b; --price-twin:#1d5d7a;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-data:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f161c; --surface:#16212a; --ink:#e3eaef; --muted:#94a5b2; --rule:#2a3843; --tint:#1c2a34;
+  --accent:#6fb3d2; --accent-soft:#1d3a4a;
+  --bad:#ec7a6c; --bad-soft:#44221f; --warn:#e2b04f; --warn-soft:#3d3118; --good:#6cc28d; --good-soft:#1c3a28;
+  --line-dim:#3e4f5c; --price-nav:#e3eaef; --price-bid:#ec7a6c; --price-twin:#6fb3d2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f161c; --surface:#16212a; --ink:#e3eaef; --muted:#94a5b2; --rule:#2a3843; --tint:#1c2a34;
+  --accent:#6fb3d2; --accent-soft:#1d3a4a;
+  --bad:#ec7a6c; --bad-soft:#44221f; --warn:#e2b04f; --warn-soft:#3d3118; --good:#6cc28d; --good-soft:#1c3a28;
+  --line-dim:#3e4f5c; --price-nav:#e3eaef; --price-bid:#ec7a6c; --price-twin:#6fb3d2; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px;padding-block:28px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
+.wrap>*{min-width:0}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:.005em}
+h1{font-size:clamp(30px,4.6vw,44px);font-weight:700;line-height:1.02}
+h2{font-size:clamp(22px,3vw,28px);font-weight:600;line-height:1.1}
+h3{font-size:18px;font-weight:600}
+p{margin:0}
+.eyebrow{font-family:var(--f-data);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.num{font-family:var(--f-data);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.lede{color:var(--muted);max-width:70ch;font-size:16px}
+header{display:grid;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:20px}
+.hdr-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+.asof{font-family:var(--f-data);font-size:12.5px;color:var(--muted);text-align:right}
+nav.sections{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);margin-top:-36px;padding-block:8px}
+nav.sections ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.sections a{display:block;white-space:nowrap;text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;padding:7px 12px;border-radius:4px}
+nav.sections a:hover,nav.sections a:focus-visible{background:var(--tint);color:var(--ink);outline:none}
+section.block{display:grid;gap:18px;min-width:0}
+.sec-head{display:grid;gap:6px;max-width:80ch}
+.sec-head p{color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--rule);padding:20px;display:grid;gap:16px;min-width:0}
+.callout{font-family:var(--f-display);font-size:clamp(20px,2.6vw,26px);font-weight:600;line-height:1.2;max-width:34ch}
+.callout em{font-style:normal;color:var(--bad)}
+/* Exit planner */
+.planner-controls{display:flex;flex-wrap:wrap;gap:16px;align-items:end}
+.field{display:grid;gap:4px;min-width:0;max-width:100%}
+.panel>*,.planner-controls>*{min-width:0}
+.field label{font-size:12.5px;color:var(--muted);font-weight:500}
+select,input[type=text],input[type=search]{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:8px 10px;min-width:0}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fund-pick{display:flex;flex-wrap:wrap;gap:6px}
+.fund-pick button{font:inherit;font-family:var(--f-data);font-size:13px;padding:6px 10px;border-radius:4px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer}
+.fund-pick button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.price{background:var(--surface);padding:16px;display:grid;gap:4px;align-content:start}
+.price .lbl{font-size:13px;font-weight:600}
+.price .val{font-family:var(--f-display);font-size:34px;font-weight:600;line-height:1}
+.price .pct{font-family:var(--f-data);font-size:13px}
+.price p{font-size:12.5px;color:var(--muted)}
+.price.na .val{color:var(--muted);font-size:22px}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+.readout{font-size:16px;max-width:75ch}
+.readout b{font-weight:600}
+.readout .chip,.price .chip{white-space:normal}
+.chip{font-family:var(--f-data);font-size:10.5px;letter-spacing:.03em;padding:2px 6px;border-radius:3px;white-space:nowrap;display:inline-block}
+.chip.bad{background:var(--bad-soft);color:var(--bad)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.chip.ok{background:var(--good-soft);color:var(--good)}
+.chip.info{background:var(--accent-soft);color:var(--accent)}
+/* Tables */
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-family:var(--f-data);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);vertical-align:bottom;background:var(--tint)}
+td .sub{display:block;font-size:11.5px;color:var(--muted)}
+td.tick b{font-family:var(--f-data);font-weight:500}
+td.tick span{display:block;font-size:12px;color:var(--muted)}
+.nd{color:var(--muted)}
+.c-bad{color:var(--bad);font-weight:500}.c-warn{color:var(--warn);font-weight:500}.c-good{color:var(--good)}
+/* Report cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--rule);padding:16px 18px;display:grid;gap:12px;align-content:start}
+.card-top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.card-top b{font-family:var(--f-data);font-size:17px;font-weight:500}
+.card-top .nm{display:block;font-size:13px;color:var(--muted)}
+.pnav{text-align:right;font-size:12px;color:var(--muted)}
+.pnav .v{display:block;font-family:var(--f-display);font-size:22px;font-weight:600;color:var(--ink);line-height:1}
+.grades{display:grid;gap:6px}
+.grade{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;font-size:13.5px}
+.g{font-family:var(--f-display);font-weight:700;font-size:16px;width:28px;height:28px;display:grid;place-items:center;border-radius:4px}
+.gA{background:var(--good-soft);color:var(--good)}.gB{background:var(--accent-soft);color:var(--accent)}.gC{background:var(--warn-soft);color:var(--warn)}.gD{background:var(--bad-soft);color:var(--bad)}.gX{background:var(--tint);color:var(--muted)}
+.grade .what{font-weight:600}
+.grade .why{color:var(--muted)}
+.story{font-size:14px;border-top:1px solid var(--rule);padding-top:10px}
+details.raw summary{cursor:pointer;color:var(--accent);font-weight:500}
+details.raw[open] summary{margin-bottom:12px}
+/* Cross-marks */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.kpi{background:var(--surface);padding:14px 16px;display:grid;gap:4px}
+.kpi .v{font-family:var(--f-display);font-size:28px;font-weight:600;line-height:1}
+.kpi p{font-size:12.5px;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;font-size:14px}
+.steps li::before{counter-increment:s;content:counter(s);font-family:var(--f-data);font-size:12px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--muted)}
+.steps li.done::before{content:"✓";background:var(--good-soft);color:var(--good)}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.lookup{display:flex;gap:10px;flex-wrap:wrap}
+.lookup input{flex:1 1 260px}
+svg text{font-family:var(--f-data);font-size:11px}
+/* Latest */
+.feed{display:grid;gap:0;border:1px solid var(--rule);background:var(--surface)}
+.note{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 18px;border-bottom:1px solid var(--rule)}
+.note:last-child{border-bottom:0}
+.note time{font-family:var(--f-data);font-size:12.5px;color:var(--muted)}
+.note h3{font-size:17px;margin-bottom:4px}
+.note p{font-size:14px;max-width:75ch}
+.note .meta{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px}
+/* Method */
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;font-size:14px}
+.method dl{margin:0;display:grid;gap:12px}
+.method dt{font-weight:600}
+.method dd{margin:0;color:var(--muted)}
+.sources{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:13px}
+footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--rule);padding-top:16px;max-width:90ch}
+@media (max-width:600px){.wrap{padding-inline:16px}.asof{text-align:left}.note{grid-template-columns:1fr;gap:4px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Private credit · 12 listed BDCs · 8 non-traded funds</div>
+  <div class="hdr-row">
+    <h1>BDC Credit Monitor</h1>
+    <div class="asof" id="asof">Loading…</div>
+  </div>
+  <p class="lede">What your private credit fund is worth, whether you can get your money out, and where lenders disagree about the same loans. Written for the people who own these funds, built from SEC filings.</p>
+</header>
+
+<nav class="sections" aria-label="Sections">
+  <ul>
+    <li><a href="#exit">Getting out</a></li>
+    <li><a href="#cards">Report cards</a></li>
+    <li><a href="#crossmarks">Same loan, different price</a></li>
+    <li><a href="#latest">Latest</a></li>
+    <li><a href="#method">How it works</a></li>
+  </ul>
+</nav>
+
+<!-- 1. EXIT -->
+<section class="block" id="exit">
+  <div class="sec-head">
+    <div class="eyebrow">For non-traded BDC shareholders</div>
+    <h2>Stuck in a non-traded BDC?</h2>
+    <p>These funds let investors withdraw up to 5% of shares each quarter. When more people ask, everyone gets a partial payout. Pick your fund to see what your shares are worth three different ways and how long it takes to get out at today's pace.</p>
+  </div>
+  <p class="callout" id="exitCallout"></p>
+
+  <div class="panel">
+    <div class="planner-controls">
+      <div class="field" style="flex:1 1 100%"><label id="fundLbl">Your fund</label><div class="fund-pick" role="group" aria-labelledby="fundLbl" id="fundPick"></div></div>
+      <div class="field"><label for="amt">Amount you hold (example)</label><input type="text" id="amt" inputmode="numeric" value="$100,000" size="12"></div>
+    </div>
+    <div>
+      <h3 id="fundTitle"></h3>
+      <p class="small muted" id="fundSub"></p>
+    </div>
+    <div class="prices" id="prices"></div>
+    <div id="timeline"></div>
+    <p class="readout" id="readout"></p>
+  </div>
+
+  <div class="tbl-wrap"><table id="ntTable"><thead></thead><tbody></tbody></table></div>
+  <p class="small muted">Payout pace assumes each quarter's requests stay at the latest level and you re-tender whatever wasn't paid. If other investors give up or the fund raises its cap, you get out faster; if requests grow, slower. Not investment advice.</p>
+</section>
+
+<!-- 2. REPORT CARDS -->
+<section class="block" id="cards">
+  <div class="sec-head">
+    <div class="eyebrow">For listed BDC shareholders</div>
+    <h2>Report cards: the 12 largest listed BDCs</h2>
+    <p>Four plain questions for each fund, graded from its <span class="qlabel">latest</span> filings: Does it earn its dividend? Is its book value holding up? How many loans have stopped paying? How much of its income arrives as IOUs instead of cash? The market price shows what investors think of the answers.</p>
+  </div>
+  <div class="cards" id="cardGrid"></div>
+  <details class="raw">
+    <summary>Show the full data table</summary>
+    <div class="tbl-wrap"><table id="rawTable"><thead></thead><tbody></tbody></table></div>
+  </details>
+</section>
+
+<!-- 3. CROSS-MARKS -->
+<section class="block" id="crossmarks">
+  <div class="sec-head">
+    <div class="eyebrow">Loan-level evidence</div>
+    <h2>Same loan, different price</h2>
+    <p>Most private loans are held by several funds at once, and each fund decides for itself what its piece is worth. When lenders disagree, at least one of them is wrong, and the fund marking high is carrying a NAV its peers wouldn't. This section compares every shared loan across all 20 funds.</p>
+  </div>
+  <div id="xmBody"></div>
+</section>
+
+<!-- 4. LATEST -->
+<section class="block" id="latest">
+  <div class="sec-head">
+    <div class="eyebrow">Updated as filings and releases come out</div>
+    <h2>Latest</h2>
+  </div>
+  <div class="feed" id="feed"></div>
+</section>
+
+<!-- 5. METHOD -->
+<section class="block" id="method">
+  <div class="sec-head"><div class="eyebrow">Method &amp; sources</div><h2>How it works</h2></div>
+  <div class="method">
+    <dl>
+      <dt>The three prices</dt><dd><b>NAV</b> is the value the fund's manager assigns to each share. <b>Secondary bid</b> is a live offer from a third-party buyer (currently Cox Capital mini-tenders) to buy shares for cash. <b>Public-twin price</b> applies the stock market's price-to-NAV ratio for the same manager's listed fund to your fund's NAV. Where the twin runs a different strategy, it's marked as a loose match.</dd>
+      <dt>Payout pace</dt><dd>Share of each request paid = the fund's reported proration, or 5% cap ÷ % of shares requested. Quarters to get 90% back = log(0.1) ÷ log(1 − share paid).</dd>
+      <dt>Report-card grades</dt><dd>Dividend: adjusted NII ÷ regular dividend (A ≥ 110%, B ≥ 100%, C ≥ 95%, D below). Book value: NAV per share change over 12 months (A ≥ 0%, B > −4%, C > −8%, D below). Problem loans: non-accruals at cost (A &lt; 2%, B &lt; 4%, C &lt; 6%, D above); fair-value basis where cost isn't disclosed (A &lt; 1%, B &lt; 2%, C &lt; 3%). IOU income: PIK as % of total investment income (A &lt; 5%, B &lt; 8%, C &lt; 12%, D above).</dd>
+      <dt>Cross-marks</dt><dd>A mark is fair value per 100 of principal. The engine reads every position from each fund's XBRL schedule of investments, matches borrowers across funds, and compares marks. Funds from the same manager count as one opinion. It runs on GitHub every weekday evening and only updates when a new 10-Q or 10-K appears.</dd>
+    </dl>
+    <div>
+      <p class="eyebrow" style="margin-bottom:8px">Sources</p>
+      <ul class="sources" id="sources"></ul>
+    </div>
+  </div>
+</section>
+
+<footer>Built from SEC filings, company releases and the reporting linked beside each figure. Prices are closing prices on the dates shown. For research and education; not investment advice. Check figures against the linked sources before acting on them.</footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const nn=v=>v!==null&&v!==undefined&&!Number.isNaN(v);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=(v,dp=0)=>"$"+Number(v).toLocaleString("en-US",{minimumFractionDigits:dp,maximumFractionDigits:dp});
+const sgn=(v,dp=1,suf="%")=>nn(v)?(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(dp)+suf:'<span class="nd">n/d</span>';
+const fmtDate=s=>{if(!s)return"";const [y,m,d]=s.split("-");const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return d?`${M[+m-1]} ${+d}, ${y}`:m?`${M[+m-1]} ${y}`:y};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let DATA=null, XM=null;
+
+async function boot(){
+  try{DATA=await (await fetch("data.json",{cache:"no-store"})).json()}catch(e){document.getElementById("asof").textContent="Data failed to load. Reload the page.";return}
+  try{const r=await fetch("crossmarks.json",{cache:"no-store"});if(r.ok)XM=await r.json()}catch(e){XM=null}
+  $("#asof").innerHTML=`Filings through ${esc(DATA.quarter)}<br>Updated ${fmtDate(DATA.updated)}`;
+  document.querySelectorAll(".qlabel").forEach(e=>e.textContent=DATA.quarter); renderExit(); renderCards(); renderCross(); renderFeed(); renderSources();
+  if(location.hash){const el=document.querySelector(location.hash);if(el)el.scrollIntoView()}
+}
+
+/* ---------- EXIT ---------- */
+const PUB=()=>Object.fromEntries(DATA.public.map(p=>[p.t,p]));
+function twinInfo(f){
+  if(!f.twin)return null;
+  const p=PUB()[f.twin];
+  if(p)return{t:f.t,twin:f.twin,name:p.n,px:p.px[0],pxDate:p.px[1],nav:p.nav[6],navDate:null};
+  const o=DATA.twins[f.twin]; if(!o)return null;
+  return{twin:f.twin,name:o.n,px:o.px[0],pxDate:o.px[1],nav:o.nav[0],navDate:o.nav[1]};
+}
+const q90=fill=>fill>=1?1:Math.ceil(Math.log(0.1)/Math.log(1-fill));
+function renderExit(){
+  const NT=DATA.nontraded;
+  const unpaid=NT.filter(f=>f.fill<1).length;
+  $("#exitCallout").innerHTML=`At the latest count, <em>${unpaid} of ${NT.length}</em> of the major non-traded BDCs tracked here could not pay everyone who asked to leave.`;
+  let sel=store.get("bdc-exit-fund"); if(!NT.some(f=>f.t===sel))sel="OTIC";
+  $("#fundPick").innerHTML=NT.map(f=>`<button type="button" data-t="${f.t}" aria-pressed="${f.t===sel}">${f.t}</button>`).join("");
+  $("#fundPick").onclick=e=>{const b=e.target.closest("button");if(!b)return;sel=b.dataset.t;store.set("bdc-exit-fund",sel);
+    [...$("#fundPick").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.t===sel));draw()};
+  $("#amt").oninput=()=>draw();
+  function amount(){const v=parseFloat(($("#amt").value||"").replace(/[^0-9.]/g,""));return v>0?v:100000}
+  function draw(){
+    const f=NT.find(x=>x.t===sel), A=amount(), nav=f.nav[0];
+    $("#fundTitle").textContent=`${f.n} (${f.t})`;
+    $("#fundSub").innerHTML=`Latest tender: ${esc(f.q)} · ${f.req}% of shares asked to leave${f.reqUsd?` (${esc(f.reqUsd)})`:""} · <a href="${esc(f.src)}" target="_blank" rel="noopener">source</a>`;
+    const tw=twinInfo(f);
+    const ratio=tw?tw.px/tw.nav:null;
+    const cards=[];
+    cards.push(`<div class="price"><div class="lbl"><span class="swatch" style="background:var(--price-nav)"></span>What the fund says</div>
+      <div class="val num">${money(nav,2)}</div><div class="pct">100% of NAV</div>
+      <p>NAV per share, ${f.navNote?esc(f.navNote):"as of "+fmtDate(f.nav[1])}. Your ${money(A)} at this value.</p></div>`);
+    if(f.bid){const b=f.bid;cards.push(`<div class="price"><div class="lbl"><span class="swatch" style="background:var(--price-bid)"></span>What a buyer will pay today</div>
+      <div class="val num">${money(b.px,2)}</div><div class="pct c-bad">${(100-b.disc).toFixed(1)}% of NAV</div>
+      <p>${esc(b.by)} tender offer, open until ${fmtDate(b.exp)}. Selling ${money(A)} of NAV here gets about <b>${money(A*b.px/b.ref)}</b> now. <a href="${esc(b.src)}" target="_blank" rel="noopener">Offer</a></p></div>`)}
+    else cards.push(`<div class="price na"><div class="lbl"><span class="swatch" style="background:var(--price-bid)"></span>What a buyer will pay today</div><div class="val">No open offer found</div><p>No third-party tender offer for this fund's shares is currently open that we could verify.</p></div>`);
+    if(tw){cards.push(`<div class="price"><div class="lbl"><span class="swatch" style="background:var(--price-twin)"></span>What the stock market implies</div>
+      <div class="val num">${money(nav*ratio,2)}</div><div class="pct ${ratio<0.9?"c-bad":""}">${(ratio*100).toFixed(1)}% of NAV</div>
+      <p>${esc(f.twin)} (${esc(tw.name)}) trades at ${money(tw.px,2)} vs. ${money(tw.nav,2)} NAV (price ${fmtDate(tw.pxDate)}).${f.twinFit==="loose"?` <span class="chip warn">Loose match: different strategy</span>`:` Same manager, largely the same loans.`}</p></div>`)}
+    else cards.push(`<div class="price na"><div class="lbl"><span class="swatch" style="background:var(--price-twin)"></span>What the stock market implies</div><div class="val">No listed twin</div><p>This manager has no exchange-traded fund with a comparable portfolio.</p></div>`);
+    $("#prices").innerHTML=cards.join("");
+
+    // Timeline: cumulative share of request paid, by quarter
+    const Q=Math.min(Math.max(q90(f.fill)+2,4),20);
+    let left=1,cum=[];for(let i=0;i<Q;i++){const paid=left*Math.min(1,f.fill);left-=paid;cum.push(1-left)}
+    const W=Math.max(300,Math.min(1100,$("#timeline").clientWidth||720)),H=150,L=44,R=12,T=14,B=30,bw=(W-L-R)/Q;
+    let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Share of your request paid back by quarter">`;
+    [0,.5,.9,1].forEach(v=>{const y=T+(H-T-B)*(1-v);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--rule)" ${v===.9?'stroke-dasharray="3 3"':""}/>`+(v===1?"":`<text x="${L-6}" y="${y+4}" text-anchor="end" fill="var(--muted)">${Math.round(v*100)}%</text>`)});
+    cum.forEach((c,i)=>{const h=(H-T-B)*c,x=L+i*bw+2,y=T+(H-T-B)-h;const hit=c>=0.9&&(i===0||cum[i-1]<0.9);
+      s+=`<rect x="${x}" y="${y}" width="${Math.max(bw-4,2)}" height="${h}" fill="${hit?"var(--accent)":"var(--line-dim)"}" rx="1"/>`;
+      if(Q<=Math.floor(W/60)||i%Math.ceil(Q/Math.floor(W/60))===0)s+=`<text x="${x+(bw-4)/2}" y="${H-12}" text-anchor="middle" fill="var(--muted)">Q${i+1}</text>`});
+    s+=`</svg>`;
+    const n=q90(f.fill);
+    $("#timeline").innerHTML=`<p class="small" style="margin-bottom:6px"><b>If you ask to redeem everything</b> · cumulative share paid back, by quarterly tender</p>`+s;
+    const firstQ=A*Math.min(1,f.fill);
+    let txt=`At the latest pace, each tender pays about <b>${Math.round(Math.min(1,f.fill)*100)}%</b> of what you ask for (${esc(f.fillNote)}). Of ${money(A)}, the first tender returns about <b>${money(firstQ)}</b>, and getting 90% back takes about <b>${n} quarter${n>1?"s":""}</b>${n>=8?` (${(n/4).toFixed(1)} years)`:""}.`;
+    if(f.bid)txt+=` The alternative is selling at ${(100-f.bid.disc).toFixed(1)}% of NAV now: you give up about ${money(A*f.bid.disc/100)} to be out today.`;
+    if(f.dist)txt+=` While you wait, the fund keeps paying its distribution (${f.dist}% annualized, Class I), but your NAV can also keep falling.`;
+    if(f.next)txt+=` <span class="chip info">${esc(f.next)}</span>`;
+    $("#readout").innerHTML=txt;
+  }
+  draw();
+  let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,150)});
+
+  // Table
+  $("#ntTable thead").innerHTML=`<tr><th>Fund</th><th>Tender</th><th>Asked to<br>leave</th><th>Share of each<br>request paid</th><th>Quarters to<br>get 90% out</th><th>Buyer's bid<br>vs NAV</th><th>Listed twin<br>price vs NAV</th></tr>`;
+  $("#ntTable tbody").innerHTML=NT.slice().sort((a,b)=>a.fill-b.fill).map(f=>{const tw=twinInfo(f),r=tw?tw.px/tw.nav:null,n=q90(f.fill);
+    return `<tr><td class="tick"><b>${f.t}</b><span>${esc(f.n)}</span></td><td class="num">${esc(f.q)}</td><td class="num ${f.req>10?"c-bad":f.req>5?"c-warn":""}">${f.req.toFixed(1)}%</td>
+    <td class="num">${Math.round(Math.min(1,f.fill)*100)}%</td><td class="num ${n>=8?"c-bad":n>=4?"c-warn":"c-good"}">${n}</td>
+    <td class="num">${f.bid?`<span class="c-bad">${(100-f.bid.disc).toFixed(1)}%</span><span class="sub">${esc(f.bid.by)}</span>`:'<span class="nd">none open</span>'}</td>
+    <td class="num">${r?`${(r*100).toFixed(1)}%<span class="sub">${f.twin}${f.twinFit==="loose"?" · loose":""}</span>`:'<span class="nd">none</span>'}</td></tr>`}).join("");
+}
+
+/* ---------- REPORT CARDS ---------- */
+function derive(p){
+  const d={...p};
+  d.navYoY=(p.nav[6]/p.nav[2]-1)*100;
+  d.covPct=p.cov[0]/p.cov[1]*100;
+  d.pikNow=nn(p.pik[0])?p.pik[0]/p.tii[0]*100:null;
+  d.pikPrev=nn(p.pik[1])?p.pik[1]/p.tii[1]*100:null;
+  d.tiiYoY=(p.tii[0]/p.tii[1]-1)*100;
+  d.pnav=p.px[0]/p.nav[6];
+  return d;
+}
+function grades(d){
+  const G=[];
+  const cov=d.covPct; G.push({k:"Dividend",g:cov>=110?"A":cov>=100?"B":cov>=95?"C":"D",why:`Earnings cover ${cov.toFixed(0)}% of the regular dividend`+(d.divCut?`; cut from $${d.divCut[0].toFixed(2)} (${d.divCut[2]}) to $${d.divCut[1].toFixed(2)}`:"")});
+  const y=d.navYoY; G.push({k:"Book value",g:y>=0?"A":y>-4?"B":y>-8?"C":"D",why:`NAV per share ${y>=0?"up":"down"} ${Math.abs(y).toFixed(1)}% in 12 months`});
+  let gl="X",why="Not disclosed on a comparable basis";
+  if(nn(d.na[0])){const c=d.na[0];gl=c<2?"A":c<4?"B":c<6?"C":"D";why=`${c}% of the portfolio (at cost) has stopped paying interest`}
+  else if(nn(d.na[1])){const v=d.na[1];gl=v<1?"A":v<2?"B":v<3?"C":"D";why=`${v}% of the portfolio (at fair value) is on non-accrual`}
+  G.push({k:"Problem loans",g:gl,why});
+  if(nn(d.pikNow)){const v=d.pikNow;G.push({k:"IOU income",g:v<5?"A":v<8?"B":v<12?"C":"D",why:`${v.toFixed(1)}% of income paid in more debt, not cash`+(nn(d.pikPrev)?` (${d.pikPrev.toFixed(1)}% a year ago)`:"")})}
+  else G.push({k:"IOU income",g:d.pikNote?"A":"X",why:d.pikNote?"Reports essentially no PIK income":"Not disclosed on a comparable basis"});
+  return G;
+}
+function story(d,G){
+  const worst=G.filter(g=>g.g==="D"||g.g==="C").map(g=>g.k);
+  const parts=[];
+  if(d.navYoY<=-8)parts.push(`Book value fell ${Math.abs(d.navYoY).toFixed(0)}% in a year`);
+  if(nn(d.na[0])&&d.na[0]>=4)parts.push(`${d.na[0]}% of loans at cost are on non-accrual`);
+  if(nn(d.pikNow)&&d.pikNow>=12)parts.push(`${d.pikNow.toFixed(0)}% of income is paid in kind`);
+  if(d.divCut)parts.push(`the regular dividend is ${Math.round((1-d.divCut[1]/d.divCut[0])*100)}% below its ${d.divCut[2]} level`);
+  const WATCH={"Dividend":"dividend coverage","Book value":"book value","Problem loans":"problem loans","IOU income":"PIK income"};
+  let s=parts.length?parts.join(", ")+".":worst.length?`Watch ${worst.map(k=>WATCH[k]).join(" and ")}.`:"No red flags in this quarter's numbers.";
+  s=s.charAt(0).toUpperCase()+s.slice(1);
+  const px=Math.round(d.pnav*100);
+  s+=` The market pays ${px}¢ per $1 of stated NAV`+(d.pnav>=1.05?(d.internal?", a premium investors often give internally managed BDCs, which don't pay an outside manager's fees.":", a premium."):d.pnav<0.8?", a sign investors doubt the marks or the dividend.":".");
+  return s;
+}
+function spark(nav,col){
+  const W=120,H=34,P=3,mn=Math.min(...nav),mx=Math.max(...nav),r=mx-mn||1;
+  const x=i=>P+i*(W-2*P)/(nav.length-1),y=v=>P+(H-2*P)*(1-(v-mn)/r);
+  const pts=nav.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.6"/><circle cx="${x(nav.length-1)}" cy="${y(nav[nav.length-1]).toFixed(1)}" r="2.6" fill="${col}"/></svg>`;
+}
+function renderCards(){
+  const rows=DATA.public.map(derive).map(d=>({d,G:grades(d)}));
+  const score=g=>({A:0,B:1,C:2,D:3,X:1})[g];
+  rows.sort((a,b)=>b.G.reduce((s,g)=>s+score(g.g),0)-a.G.reduce((s,g)=>s+score(g.g),0));
+  $("#cardGrid").innerHTML=rows.map(({d,G})=>{const col=d.navYoY<=-8?"var(--bad)":d.navYoY<=-4?"var(--warn)":d.navYoY<0?"var(--accent)":"var(--good)";
+    return `<article class="card"><div class="card-top"><div><b>${d.t}</b><span class="nm">${esc(d.n)}</span>${spark(d.nav,col)}</div>
+      <div class="pnav"><span class="v num">${Math.round(d.pnav*100)}¢</span>price per $1 of NAV<br>${money(d.px[0],2)} · ${fmtDate(d.px[1])}</div></div>
+      <div class="grades">${G.map(g=>`<div class="grade"><span class="g g${g.g}" aria-label="Grade ${g.g==="X"?"not available":g.g}">${g.g==="X"?"–":g.g}</span><div><span class="what">${g.k}.</span> <span class="why">${esc(g.why)}</span></div></div>`).join("")}</div>
+      <p class="story">${esc(story(d,G))} <a href="${esc(d.src)}" target="_blank" rel="noopener">${esc(DATA.quarter.split(" ")[0])} release</a></p></article>`}).join("");
+  // Raw table
+  $("#rawTable thead").innerHTML=`<tr><th>BDC</th><th>NAV/sh</th><th>NAV YoY</th><th>Price/NAV</th><th>Non-accr.<br>cost</th><th>Non-accr.<br>FV</th><th>PIK %<br>income</th><th>Income<br>YoY</th><th>Div.<br>coverage</th><th>Net D/E</th></tr>`;
+  $("#rawTable tbody").innerHTML=rows.map(({d})=>`<tr><td class="tick"><b>${d.t}</b><span>${esc(d.n)}</span></td><td class="num">${money(d.nav[6],2)}</td><td class="num">${sgn(d.navYoY)}</td><td class="num">${(d.pnav*100).toFixed(0)}%</td>
+    <td class="num">${nn(d.na[0])?d.na[0]+"%":'<span class="nd">n/d</span>'}${d.naPrev&&nn(d.naPrev[1])?`<span class="sub">${d.naPrev[0]} ${d.naPrev[1]}%</span>`:""}</td>
+    <td class="num">${nn(d.na[1])?d.na[1]+"%":'<span class="nd">n/d</span>'}${d.naPrev&&nn(d.naPrev[2])?`<span class="sub">${d.naPrev[0]} ${d.naPrev[2]}%</span>`:""}</td>
+    <td class="num">${nn(d.pikNow)?d.pikNow.toFixed(1)+"%":d.pikNote?"~0%":'<span class="nd">n/d</span>'}</td><td class="num">${sgn(d.tiiYoY)}</td>
+    <td class="num">${d.covPct.toFixed(0)}%<span class="sub">$${d.cov[0].toFixed(2)} / $${d.cov[1].toFixed(2)}</span></td><td class="num">${nn(d.lev)?d.lev.toFixed(2)+"x":'<span class="nd">n/d</span>'}</td></tr>`).join("");
+}
+
+/* ---------- CROSS-MARKS ---------- */
+function markStrip(marks,market,W=300,fixed=false){
+  // marks: [[label,value]] on a 0-110 scale
+  const L=8,R=8,H=46,x=v=>L+(W-L-R)*Math.max(0,Math.min(110,v))/110;
+  let s=`<svg viewBox="0 0 ${W} ${H}" ${fixed?`width="${W}" height="${H}" style="max-width:100%"`:'width="100%"'} role="img" aria-label="Marks on a 0 to 110 scale">`;
+  [0,50,100].forEach(t=>{s+=`<line x1="${x(t)}" x2="${x(t)}" y1="6" y2="${H-16}" stroke="var(--rule)"/><text x="${x(t)}" y="${H-3}" text-anchor="middle" fill="var(--muted)">${t}</text>`});
+  if(nn(market))s+=`<line x1="${x(market)}" x2="${x(market)}" y1="4" y2="${H-16}" stroke="var(--bad)" stroke-width="2"/>`;
+  const vals=marks.map(m=>m[1]);const mn=Math.min(...vals),mx=Math.max(...vals);
+  s+=`<line x1="${x(mn)}" x2="${x(mx)}" y1="${(H-10)/2}" y2="${(H-10)/2}" stroke="var(--line-dim)" stroke-width="3"/>`;
+  marks.forEach(m=>{s+=`<circle cx="${x(m[1])}" cy="${(H-10)/2}" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5"><title>${esc(m[0])}: ${m[1]}</title></circle>`});
+  return s+"</svg>";
+}
+function renderCross(){
+  const el=$("#xmBody");
+  if(XM&&XM.borrowers&&XM.borrowers.length){renderEngine(el);return}
+  const repo=DATA.engine&&DATA.engine.repo;
+  const R=DATA.reported_crossmarks;
+  el.innerHTML=`
+  <div class="panel">
+    <h3>Engine status: built, waiting for its first run</h3>
+    <p class="small muted" style="max-width:75ch">A full comparison needs every position from every fund's schedule of investments, 12–25 MB of filing per fund. That runs on GitHub's servers with direct SEC access. Once it has run, this section fills in automatically with every shared loan, each fund's Mark Optimism score, and its NAV at peer marks.</p>
+    <ol class="steps">
+      <li class="done">Engine code written and tested: reads XBRL schedules, matches borrowers, scores funds</li>
+      <li class="done">20 funds configured, including 8 non-traded funds matched to listed twins</li>
+      <li class="${repo?"done":""}">GitHub repository set up${repo?`: <a href="${esc(repo)}" target="_blank" rel="noopener">${esc(repo)}</a>`:""}</li>
+      <li>First run: pulls the last four quarters of filings to build a year of history</li>
+      <li>Weekday evening updates as new 10-Qs are filed</li>
+    </ol>
+  </div>
+  <div class="sec-head" style="margin-top:4px"><h3>What the engine looks for: three cases already reported</h3>
+  <p class="small">These come from published reporting, not from the engine. They show the three patterns it scores for every shared loan.</p></div>
+  <div class="grid-3">${R.map(r=>`<div class="panel" style="gap:10px"><div><div class="eyebrow">${esc(r.as_of)}</div><h3>${esc(r.name)}</h3></div>
+    ${r.marks?markStrip(r.marks,r.market):""}
+    ${r.marks?`<table style="font-size:13px"><tbody>${r.marks.map(m=>`<tr><td style="padding:4px 0">${esc(m[0])}</td><td class="num" style="padding:4px 0">${m[1]}</td></tr>`).join("")}${nn(r.market)?`<tr><td style="padding:4px 0" class="c-bad">Market price</td><td class="num c-bad" style="padding:4px 0">${r.market}</td></tr>`:""}</tbody></table>`:""}
+    ${r.path?`<table style="font-size:13px"><tbody>${r.path.map(p=>`<tr><td style="padding:4px 0">${esc(p[0])}</td><td class="num" style="padding:4px 0">${esc(p[1])}</td></tr>`).join("")}</tbody></table>`:""}
+    <p class="small">${esc(r.note)}</p><p class="small muted">Source: <a href="${esc(r.src)}" target="_blank" rel="noopener">${esc(r.srcName)}</a></p></div>`).join("")}</div>
+  <p class="small muted">Pattern 1, herding: lenders agree with each other but not with the market. Pattern 2, model marks: no market price exists at all. Pattern 3, the cliff: a loan held near par until it suddenly isn't. The engine measures who marked down first, who lagged, and who is still holding a loan at par that a peer has on non-accrual.</p>`;
+}
+function renderEngine(el){
+  const S=XM.summary||{}, F=(XM.funds||[]).filter(f=>f.status==="ok");
+  const B=XM.borrowers;
+  const conflicts=B.filter(b=>b.status_conflict);
+  const top=B.filter(b=>!b.status_conflict).slice().sort((a,b)=>b.dispersion-a.dispersion).slice(0,15);
+  const opt=F.filter(f=>nn(f.optimism_cents)).sort((a,b)=>b.optimism_cents-a.optimism_cents);
+  const maxAbs=Math.max(1,...opt.map(f=>Math.abs(f.optimism_cents)));
+  el.innerHTML=`
+  <div class="kpis">
+    <div class="kpi"><div class="eyebrow">Period</div><div class="v num">${esc(XM.period)}</div><p>${S.n_funds_in_period||F.length} funds filed</p></div>
+    <div class="kpi"><div class="eyebrow">Shared loans</div><div class="v num">${(S.n_shared_borrowers||0).toLocaleString()}</div><p>Borrowers held by 2+ managers</p></div>
+    <div class="kpi"><div class="eyebrow">Disagree by 10+ pts</div><div class="v num">${S.n_dispersion_10plus??"–"}</div><p>Median gap ${S.median_dispersion??"–"} pts</p></div>
+    <div class="kpi"><div class="eyebrow">Status conflicts</div><div class="v num ${S.n_status_conflicts?"c-bad":""}">${S.n_status_conflicts??0}</div><p>One lender says it stopped paying; another still books the interest</p></div>
+  </div>
+  <div class="panel"><h3>Who marks generously</h3>
+    <p class="small muted">Average points above (right) or below (left) other managers' marks on the same loans, weighted by principal. "NAV at peer marks" is the change in NAV if every shared loan were marked at the other managers' median.</p>
+    <div class="tbl-wrap" style="border:0"><table><thead><tr><th>Fund</th><th style="text-align:center">Marks vs peers</th><th>Pts</th><th>NAV at<br>peer marks</th><th>Shared<br>loans</th><th>Slow to<br>mark down</th></tr></thead><tbody>
+    ${opt.map(f=>{const w=Math.abs(f.optimism_cents)/maxAbs*50;const pos=f.optimism_cents>=0;
+      return `<tr><td class="tick"><b>${f.ticker}</b><span>${esc(f.name)}${f.kind==="nontraded"?" · non-traded":""}</span></td>
+      <td style="min-width:200px"><svg viewBox="0 0 100 12" width="100%" height="12" preserveAspectRatio="none" aria-hidden="true"><line x1="50" x2="50" y1="0" y2="12" stroke="var(--line-dim)"/><rect x="${pos?50:50-w}" y="2" width="${w}" height="8" fill="${pos?"var(--warn)":"var(--accent)"}"/></svg></td>
+      <td class="num">${sgn(f.optimism_cents,2,"")}</td>
+      <td class="num ${nn(f.nav_impact_at_peer_marks_pct)&&f.nav_impact_at_peer_marks_pct<-1?"c-bad":""}">${nn(f.nav_impact_at_peer_marks_pct)?sgn(f.nav_impact_at_peer_marks_pct,2):'<span class="nd">n/d</span>'}${nn(f.nav_per_share_at_peer_marks)?`<span class="sub">${money(f.nav_per_share,2)} → ${money(f.nav_per_share_at_peer_marks,2)}</span>`:""}</td>
+      <td class="num">${f.n_shared||0}</td><td class="num">${nn(f.slow_to_mark_rate)?Math.round(f.slow_to_mark_rate*100)+"%<span class='sub'>"+f.markdown_events+" events</span>":'<span class="nd">–</span>'}</td></tr>`}).join("")}
+    </tbody></table></div></div>
+  ${conflicts.length?`<div class="panel"><h3>Status conflicts: stopped paying, or not?</h3><div class="tbl-wrap" style="border:0"><table><thead><tr><th>Borrower</th><th>Non-accrual at</th><th>Still accruing at</th><th>Marks</th></tr></thead><tbody>
+    ${conflicts.slice(0,25).map(b=>`<tr><td>${esc(b.name)}<span class="sub">${esc(b.industry||"")}</span></td><td class="c-bad">${b.nonaccrual_at.join(", ")}</td><td>${b.accruing_at.join(", ")}</td><td class="num">${b.holders.map(h=>`${h.ticker} ${h.mark}`).join(" · ")}</td></tr>`).join("")}
+    </tbody></table></div></div>`:""}
+  <div class="panel"><h3>Biggest disagreements</h3><div class="tbl-wrap" style="border:0"><table><thead><tr><th>Borrower</th><th style="text-align:center">Marks (0–110)</th><th>Gap</th><th>Lowest</th><th>Highest</th></tr></thead><tbody>
+    ${top.map(b=>{const lo=b.holders.reduce((a,h)=>h.mark<a.mark?h:a),hi=b.holders.reduce((a,h)=>h.mark>a.mark?h:a);
+      return `<tr><td>${esc(b.name)}<span class="sub">${esc(b.bucket.replace("_"," "))} · ${b.n_managers} managers</span></td><td style="min-width:220px">${markStrip(b.holders.map(h=>[h.ticker,h.mark]),null,260,true)}</td><td class="num c-warn">${b.dispersion}</td><td class="num">${lo.ticker} ${lo.mark}</td><td class="num">${hi.ticker} ${hi.mark}</td></tr>`}).join("")}
+    </tbody></table></div></div>
+  <div class="panel"><h3>Look up a borrower</h3>
+    <div class="lookup"><input type="search" id="xmq" placeholder="Company name, e.g. Pluralsight" aria-label="Search borrowers"></div>
+    <div id="xmres"></div></div>
+  ${F.some(f=>nn(f.sibling_overlap_pct))?`<div class="panel"><h3>Non-traded funds vs. their listed twins</h3><div class="tbl-wrap" style="border:0"><table><thead><tr><th>Fund</th><th>Twin</th><th>Portfolio shared<br>with twin</th><th>Marks vs twin<br>on shared loans</th></tr></thead><tbody>
+    ${F.filter(f=>nn(f.sibling_overlap_pct)).map(f=>`<tr><td class="tick"><b>${f.ticker}</b><span>${esc(f.name)}</span></td><td>${f.sibling}</td><td class="num">${f.sibling_overlap_pct}%</td><td class="num">${sgn(f.sibling_mark_gap_cents,2," pts")}</td></tr>`).join("")}
+    </tbody></table></div></div>`:""}
+  <p class="small muted">Engine v${esc(XM.engine_version)} · generated ${esc(XM.generated_at)}${DATA.engine&&DATA.engine.repo?` · <a href="${esc(DATA.engine.repo)}" target="_blank" rel="noopener">code and raw data</a>`:""}</p>`;
+  const q=$("#xmq"),res=$("#xmres");
+  const show=()=>{const s=q.value.trim().toLowerCase();if(s.length<2){res.innerHTML="";return}
+    const hits=B.filter(b=>b.name.toLowerCase().includes(s)||b.group.includes(s)).slice(0,8);
+    res.innerHTML=hits.length?hits.map(b=>`<div style="margin-top:12px"><b>${esc(b.name)}</b> <span class="muted small">${b.bucket.replace("_"," ")} · gap ${b.dispersion} pts</span>
+      <div class="tbl-wrap" style="margin-top:6px"><table><thead><tr><th>Fund</th><th>Mark</th><th>vs peers</th><th>Q/Q</th><th>Principal</th><th>Status</th></tr></thead><tbody>
+      ${b.holders.map(h=>`<tr><td>${h.ticker}</td><td class="num">${h.mark}</td><td class="num">${sgn(h.vs_peers,1,"")}</td><td class="num">${sgn(h.qoq_change,1,"")}</td><td class="num">${money(h.principal/1e6,1)}M</td><td>${h.nonaccrual?'<span class="chip bad">Non-accrual</span>':'<span class="chip ok">Accruing</span>'}</td></tr>`).join("")}
+      </tbody></table></div></div>`).join(""):`<p class="small muted" style="margin-top:10px">No shared borrower matches “${esc(q.value)}”. Only loans held by two or more managers are listed.</p>`};
+  q.oninput=show;
+}
+
+/* ---------- FEED & SOURCES ---------- */
+function renderFeed(){
+  $("#feed").innerHTML=DATA.notes.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(n=>`<article class="note"><time datetime="${esc(n.date)}">${fmtDate(n.date)}</time>
+    <div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p><div class="meta">${(n.tickers||[]).map(t=>`<span class="chip info">${esc(t)}</span>`).join("")}<a href="${esc(n.src)}" target="_blank" rel="noopener">Source</a></div></div></article>`).join("");
+}
+function renderSources(){
+  const li=[];
+  DATA.public.forEach(p=>li.push(`<li><a href="${esc(p.src)}" target="_blank" rel="noopener">${p.t} ${esc(DATA.quarter)} release</a></li>`));
+  const seen=new Set();
+  DATA.nontraded.forEach(f=>{[f.src,f.navSrc,f.bid&&f.bid.src].filter(Boolean).forEach(u=>{if(!seen.has(u)){seen.add(u);li.push(`<li><a href="${esc(u)}" target="_blank" rel="noopener">${f.t}: ${esc(new URL(u).hostname.replace("www.",""))}</a></li>`)}})});
+  li.push(`<li><a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank" rel="noopener">SEC EDGAR XBRL APIs</a> (NAV history)</li>`);
+  li.push(`<li>Stock prices: closing prices from stockanalysis.com on the dates shown</li>`);
+  $("#sources").innerHTML=li.join("");
+}
+boot();
+</script>
+
+</body></html>
