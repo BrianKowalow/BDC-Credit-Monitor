@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "quarter": "Q3 2026",
  "engine": {
   "repo": "https://github.com/BrianKowalow/bdc-credit-monitor",
@@ -547,8 +547,8 @@
    "fill": 0.55,
    "fillNote": "company estimate: about 55% of shares requested will be accepted",
    "nav": [
-    23.38,
-    "2026-10-31"
+    23.28,
+    "2026-11-30"
    ],
    "bid": null,
    "twin": "BXSL",
@@ -572,7 +572,7 @@
     ]
    ],
    "src": "https://altswire.com/bcred-q4-repurchase-requests-ease-to-9-as-fund-fills-about-55/",
-   "navSrc": "https://www.sec.gov/Archives/edgar/data/0001803498/000180349826000066/bcred-20261119.htm"
+   "navSrc": "https://www.sec.gov/Archives/edgar/data/0001803498/000180349826000069/bcred-20261218.htm"
   },
   {
    "t": "OCIC",
@@ -584,8 +584,8 @@
    "fill": 0.298,
    "fillNote": "final result: 29.8% of shares tendered were bought back",
    "nav": [
-    9.17,
-    "2026-09-30"
+    9.15,
+    "2026-11-30"
    ],
    "twin": "OBDC",
    "twinFit": "close",
@@ -605,7 +605,7 @@
    ],
    "dist": 9.2,
    "src": "https://www.sec.gov/Archives/edgar/data/0001812554/000162828026067327/ocic-scheduletoaoctober2026.htm",
-   "navSrc": "https://www.sec.gov/Archives/edgar/data/0001812554/000162828026067327/ocic-scheduletoaoctober2026.htm",
+   "navSrc": "https://www.sec.gov/Archives/edgar/data/1812554/000181255426000070/orcic-20261222.htm",
    "next": "Q4 tender open until Dec 31, 2026"
   },
   {
@@ -618,8 +618,8 @@
    "fill": 0.128,
    "fillNote": "final result: 12.8% of shares tendered were bought back",
    "nav": [
-    9.85,
-    "2026-09-30"
+    9.83,
+    "2026-11-30"
    ],
    "bid": null,
    "twin": "OTF",
@@ -640,7 +640,7 @@
    ],
    "dist": 9.0,
    "src": "https://altswire.com/blue-owl-bdcs-pay-1-07-billion-in-q3-tenders-as-otic-fills-12-8-of-requests/",
-   "navSrc": "https://www.sec.gov/Archives/edgar/data/0001869453/000186945326000063/otic-20261023.htm",
+   "navSrc": "https://www.sec.gov/Archives/edgar/data/1869453/000186945326000074/otic-20261222.htm",
    "next": "Q4 tender open until Dec 31, 2026"
   },
   {
@@ -651,10 +651,10 @@
    "req": 13.3,
    "reqUsd": null,
    "fill": 0.376,
-   "fillNote": "estimated: 5% cap ÷ 13.3% requested (preliminary; fund will honor about $0.7B)",
+   "fillNote": "estimated: 5% cap \u00f7 13.3% requested (preliminary; fund will honor about $0.7B)",
    "nav": [
-    23.78,
-    "2026-09-30"
+    23.53,
+    "2026-11-30"
    ],
    "twin": "MFIC",
    "twinFit": "loose",
@@ -677,7 +677,7 @@
     ]
    ],
    "src": "https://www.sec.gov/Archives/edgar/data/1837532/000119312526505277/d212276d8k.htm",
-   "navSrc": "https://altswire.com/apollo-nontraded-bdcs-aggregate-nav-falls-to-13-5b-as-leverage-climbs/"
+   "navSrc": "https://www.sec.gov/Archives/edgar/data/0001837532/000119312526505250/d600340d8k.htm"
   },
   {
    "t": "ASIF",
@@ -689,8 +689,8 @@
    "fill": 0.382,
    "fillNote": "company-reported acceptance",
    "nav": [
-    26.69,
-    "2026-09-30"
+    26.54,
+    "2026-11-30"
    ],
    "twin": "ARCC",
    "twinFit": "close",
@@ -709,7 +709,7 @@
     ]
    ],
    "src": "https://altswire.com/ares-bdcs-redemption-requests-ease-but-exceed-5-cap-again/",
-   "navSrc": "https://www.sec.gov/Archives/edgar/data/0001918712/000162828026066727/asif-20261021.htm"
+   "navSrc": "https://www.sec.gov/Archives/edgar/data/1918712/000162828026080898/asif-20261222.htm"
   },
   {
    "t": "HLEND",
@@ -796,8 +796,8 @@
    "fill": 1.0,
    "fillNote": "company plans to meet all requests in full",
    "nav": [
-    29.02,
-    "2026-10-31"
+    28.96,
+    "2026-11-30"
    ],
    "bid": null,
    "twin": "FSK",
@@ -817,7 +817,8 @@
     ]
    ],
    "src": "https://www.privateequitywire.co.uk/kkr-private-credit-fund-exceeds-5-redemption-cap-to-meet-investor-withdrawals/",
-   "navSrc": "https://www.sec.gov/Archives/edgar/data/1930679/000110465926131026/tm2630486d1_8k.htm"
+   "navSrc": "https://www.sec.gov/Archives/edgar/data/1930679/000110465926139637/tm2632472d1_8k.htm",
+   "next": "Q4 tender open until Dec 30, 2026"
   }
  ],
  "reported_crossmarks": [
@@ -875,16 +876,16 @@
   },
   {
    "name": "Loparex (second lien)",
-   "as_of": "Q4 2025 → Q2 2026",
+   "as_of": "Q4 2025 \u2192 Q2 2026",
    "note": "Marked in the high 80s to mid 90s at year-end, then cut to 5 cents on the dollar two quarters later.",
    "path": [
     [
      "Dec 2025",
-     "87–94"
+     "87\u201394"
     ],
     [
      "Mar 2026",
-     "61–72"
+     "61\u201372"
     ],
     [
      "Jun 2026",
@@ -897,6 +898,60 @@
   }
  ],
  "notes": [
+  {
+   "date": "2026-12-22",
+   "title": "ASIF: value per share down to $26.54 at end of November, from $26.69 in September",
+   "body": "Ares Strategic Income Fund's net asset value, what the fund says each share is worth, fell 15 cents in two months. The monthly payout is set at $0.2143 a share (Class I, before fees) through March 2027, and debt equals 1.18x the fund's equity. The Q4 buyback offer was scheduled to close Dec. 18, but this filing gives no results, so owners who asked to leave don't yet know how much will be paid.",
+   "tickers": [
+    "ASIF"
+   ],
+   "src": "https://www.sec.gov/Archives/edgar/data/1918712/000162828026080898/asif-20261222.htm"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "OCIC: value per share edges up to $9.15 at end of November, from $9.13 in October",
+   "body": "Blue Owl Credit Income's Class I shares gained 2 cents in November, though they remain below $9.17 at the end of September. The monthly payout stays at about 7 cents a share, with payments set through February 2027. The Q4 buyback offer closes Dec. 31 and is capped at 5% of shares, so exit requests may again be only partly paid.",
+   "tickers": [
+    "OCIC"
+   ],
+   "src": "https://www.sec.gov/Archives/edgar/data/1812554/000181255426000070/orcic-20261222.htm"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "OTIC: value per share at $9.83 at end of November, from $9.85 in September",
+   "body": "Blue Owl Technology Income's Class I shares slipped 2 cents in two months, a small move. The monthly payout is about 7.5 cents a share, with payments set through February 2027. For owners, the harder part is leaving: the Q4 buyback offer closes Dec. 31 with a 5% cap, and last quarter only 12.8% of each request was paid.",
+   "tickers": [
+    "OTIC"
+   ],
+   "src": "https://www.sec.gov/Archives/edgar/data/1869453/000186945326000074/otic-20261222.htm"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "BCRED: value per share slips to $23.28 at end of November, from $23.38 in October",
+   "body": "Blackstone Private Credit Fund said each share was worth $23.28 on Nov. 30, down 10 cents from October and down from $23.51 at the end of September. It also declared its regular monthly payout of $0.18 per share before fees, paid around Jan. 29. Owners are still collecting steady income, but the slow slide in share value is eating into total return.",
+   "tickers": [
+    "BCRED"
+   ],
+   "src": "https://www.sec.gov/Archives/edgar/data/0001803498/000180349826000069/bcred-20261218.htm"
+  },
+  {
+   "date": "2026-12-21",
+   "title": "ADS: value per share slips to $23.53 at end of November, from $23.64 in October",
+   "body": "Apollo Debt Solutions' net asset value, what the fund says each share is worth, fell 11 cents in November; total net assets were $13.5 billion. The next monthly payout is $0.18 a share (Class I), due around Jan. 29. For holders, the income continues while the share value drifts lower.",
+   "tickers": [
+    "ADS"
+   ],
+   "src": "https://www.sec.gov/Archives/edgar/data/0001837532/000119312526505250/d600340d8k.htm"
+  },
+  {
+   "date": "2026-12-21",
+   "title": "KFIT: value per share slips to $28.96 at end of November, from $29.02 in October",
+   "body": "KKR FS Income Trust's Class I shares lost 6 cents in November, a drop of about 0.2%. Its Q4 offer to buy back up to 5% of shares closes Dec. 30. Exit requests last quarter were about 1.5% of shares, well under that limit, and were met in full.",
+   "tickers": [
+    "KFIT"
+   ],
+   "src": "https://www.sec.gov/Archives/edgar/data/1930679/000110465926139637/tm2632472d1_8k.htm"
+  },
   {
    "date": "2026-12-21",
    "title": "ADS: 13.3% of shares asked to leave in Q4; fund pays out 5%, about $0.7 billion",
@@ -990,7 +1045,7 @@
   {
    "date": "2026-11-17",
    "title": "OCSL: earnings of $0.34 cover the $0.30 dividend 113%; book value dips to $15.63",
-   "body": "Oaktree Specialty Lending earned $0.34 a share in the September quarter and declared its $0.30 regular payout plus a $0.02 extra. Book value slipped 7¢ to $15.63 a share, and loans that stopped paying eased to 4.0% of the portfolio at cost from 4.2%. Total income fell to $68.2 million from $77.3 million a year earlier, so there is less room if rates keep falling.",
+   "body": "Oaktree Specialty Lending earned $0.34 a share in the September quarter and declared its $0.30 regular payout plus a $0.02 extra. Book value slipped 7\u00a2 to $15.63 a share, and loans that stopped paying eased to 4.0% of the portfolio at cost from 4.2%. Total income fell to $68.2 million from $77.3 million a year earlier, so there is less room if rates keep falling.",
    "tickers": [
     "OCSL"
    ],
@@ -999,7 +1054,7 @@
   {
    "date": "2026-11-17",
    "title": "GBDC: book value falls to $14.00 from $14.25; earnings of $0.33 just cover the $0.33 dividend",
-   "body": "Golub Capital BDC's value per share fell 25¢ in the September quarter, which the company tied partly to some borrowers that stopped paying interest. Adjusted earnings of $0.33 a share matched the $0.33 quarterly payout exactly, and the next $0.33 is declared for Dec. 30. With no cushion, any further drop in income would put the dividend at risk.",
+   "body": "Golub Capital BDC's value per share fell 25\u00a2 in the September quarter, which the company tied partly to some borrowers that stopped paying interest. Adjusted earnings of $0.33 a share matched the $0.33 quarterly payout exactly, and the next $0.33 is declared for Dec. 30. With no cushion, any further drop in income would put the dividend at risk.",
    "tickers": [
     "GBDC"
    ],
@@ -1087,7 +1142,7 @@
   {
    "date": "2026-11-05",
    "title": "MFIC: book value falls 3.8% to $12.86; $0.31 dividend covered by $0.34 of earnings",
-   "body": "Book value dropped from $13.37 in the quarter, so Ares Capital's $10.88-a-share offer now equals about 85¢ per $1 of book value. Earnings still cover the dividend 110%. MFIC has suspended its buyback because of the deal, and holders still have to vote on it.",
+   "body": "Book value dropped from $13.37 in the quarter, so Ares Capital's $10.88-a-share offer now equals about 85\u00a2 per $1 of book value. Earnings still cover the dividend 110%. MFIC has suspended its buyback because of the deal, and holders still have to vote on it.",
    "tickers": [
     "MFIC",
     "ARCC"
@@ -1106,7 +1161,7 @@
   {
    "date": "2026-11-04",
    "title": "OBDC: earnings of $0.33 cover the $0.31 dividend 106%; book value rises to $14.32",
-   "body": "Blue Owl Capital Corp's adjusted earnings of $0.33 a share topped its $0.31 base dividend, it added a $0.01 supplemental, and the $0.31 base continues for Q4. Book value (NAV per share) rose 6¢ to $14.32, helped by higher loan valuations and $35 million of share buybacks. Loans that stopped paying interest edged up to 2.9% of the portfolio at cost from 2.8%, though the company says no new borrowers were added.",
+   "body": "Blue Owl Capital Corp's adjusted earnings of $0.33 a share topped its $0.31 base dividend, it added a $0.01 supplemental, and the $0.31 base continues for Q4. Book value (NAV per share) rose 6\u00a2 to $14.32, helped by higher loan valuations and $35 million of share buybacks. Loans that stopped paying interest edged up to 2.9% of the portfolio at cost from 2.8%, though the company says no new borrowers were added.",
    "tickers": [
     "OBDC"
    ],
@@ -1115,7 +1170,7 @@
   {
    "date": "2026-11-03",
    "title": "TSLX: earnings of $0.44 cover the $0.42 dividend 105%; book value dips to $16.19",
-   "body": "Sixth Street earned $0.44 a share in net investment income in Q3, above its $0.42 base dividend, and added a $0.01 supplemental payment. Book value (NAV per share) slipped 5¢ to $16.19, and loans that stopped paying interest fell to 1.8% of the portfolio at cost from 1.9% in June. Borrowing is higher, at 1.25x equity versus 1.15x a year ago, so the dividend is covered but with more debt in the fund.",
+   "body": "Sixth Street earned $0.44 a share in net investment income in Q3, above its $0.42 base dividend, and added a $0.01 supplemental payment. Book value (NAV per share) slipped 5\u00a2 to $16.19, and loans that stopped paying interest fell to 1.8% of the portfolio at cost from 1.9% in June. Borrowing is higher, at 1.25x equity versus 1.15x a year ago, so the dividend is covered but with more debt in the fund.",
    "tickers": [
     "TSLX"
    ],
@@ -1204,65 +1259,6 @@
     "ARCC"
    ],
    "src": "https://www.sec.gov/Archives/edgar/data/0001287750/000110465926118958/tm2628314d1_ex99-1.htm"
-  },
-  {
-   "date": "2026-10-27",
-   "title": "ARCC: core earnings of $0.46 a share fall short of the $0.48 dividend again",
-   "body": "Book value (NAV per share) slipped to $19.31 from $19.35 in June, and loans that stopped paying interest held at 2.4% of the portfolio at cost. Core earnings, the company's measure of recurring profit, covered about 96% of the 48¢ quarterly dividend, the second straight quarter below it. Ares kept the 48¢ dividend for the fourth quarter and said it is confident in that level.",
-   "tickers": [
-    "ARCC"
-   ],
-   "src": "https://www.sec.gov/Archives/edgar/data/0001287750/000162828026067382/arccq3-2026exhibit991.htm"
-  },
-  {
-   "date": "2026-10-26",
-   "title": "OSCF: value slips to $22.24 a share at Sept. 30, from $22.32 in August",
-   "body": "Oaktree's non-traded fund marked its shares down 8¢ over the month. It also declared a $0.16 gross distribution, paid around Nov. 25. All shareholders who asked to leave in Q3 were paid in full.",
-   "tickers": [
-    "OSCF"
-   ],
-   "src": "https://www.sec.gov/Archives/edgar/data/0001872371/000119312526431913/d94421d8k.htm"
-  },
-  {
-   "date": "2026-10-23",
-   "title": "Cox Capital pilots loans of up to 65% of NAV against non-traded BDC shares",
-   "body": "Instead of buying shares at a discount, Cox Capital will lend eligible holders 50% to 65% of their shares' net asset value (the fund's stated value), at a fixed rate it has not disclosed, for an initial two-year term. Cox would keep putting the pledged shares into each quarterly redemption and use the payouts to pay down the loan. It is limited to positions of $1 million or more in taxable accounts (no IRAs), so most retail holders won't qualify yet.",
-   "tickers": [
-    "BCRED",
-    "OCIC",
-    "OTIC",
-    "ADS",
-    "ASIF",
-    "HLEND"
-   ],
-   "src": "https://www.financialcontent.com/article/bizwire-2026-10-23-cox-capital-partners-launches-pilot-lending-program-for-non-traded-bdc-shareholders"
-  },
-  {
-   "date": "2026-10-22",
-   "title": "BCRED: book value slips to $23.51 a share; $1.4B net outflow in Q3",
-   "body": "Blackstone Private Credit Fund's value per share fell to $23.51 at Sept. 30 from $23.65 at June 30, its fifth straight quarterly decline. Investors asked to withdraw 10% of the fund, twice the 5% limit, and about 50% of each request was paid. New money coming in fell to about $750 million, so more left than arrived, and the monthly distribution stays at $0.18 a share.",
-   "tickers": [
-    "BCRED"
-   ],
-   "src": "https://altswire.com/blackstone-wealth-sales-near-9b-as-bcred-outflows-widen-to-1-4b/"
-  },
-  {
-   "date": "2026-10-21",
-   "title": "ASIF: value slips to $26.69 a share at Sept. 30, from $26.74 in August",
-   "body": "Ares's non-traded fund marked its shares down 5¢ over the month. Monthly distributions are set at $0.2143 gross per share through December. In Q3, 13.1% of shares asked to leave against the 5% quarterly limit.",
-   "tickers": [
-    "ASIF"
-   ],
-   "src": "https://www.sec.gov/Archives/edgar/data/0001918712/000162828026066727/asif-20261021.htm"
-  },
-  {
-   "date": "2026-10-20",
-   "title": "ADS: book value slips to $23.78 a share as borrowing rises to 0.96x",
-   "body": "Apollo Debt Solutions said its net asset value (what the fund says each share is worth) was $23.78 at Sept. 30, down 6¢ from $23.84 at the end of August, and total fund size fell to $13.5 billion from $14.6 billion in May. Debt now equals about 0.96x the fund's equity, up from 0.73x in March, so more of the portfolio is funded with borrowed money. Exit requests were 14.7% of shares in Q3 against a 5% cap, so each request is only about a third paid.",
-   "tickers": [
-    "ADS"
-   ],
-   "src": "https://altswire.com/apollo-nontraded-bdcs-aggregate-nav-falls-to-13-5b-as-leverage-climbs/"
   }
  ],
  "pending_quarter": {}
