@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "quarter": "Q3 2026",
  "engine": {
   "repo": "https://github.com/BrianKowalow/bdc-credit-monitor",
@@ -721,8 +721,8 @@
    "fill": 0.53,
    "fillNote": "company estimate: about 53% of shares submitted accepted, pending final processing",
    "nav": [
-    24.4,
-    "2026-10-31"
+    24.29,
+    "2026-11-30"
    ],
    "navNote": null,
    "bid": null,
@@ -747,7 +747,7 @@
     ]
    ],
    "src": "https://www.sec.gov/Archives/edgar/data/1838126/000162828026079463/hlend4q2026tendersharehold.htm",
-   "navSrc": "https://www.sec.gov/Archives/edgar/data/0001838126/000162828026075932/hlend-20261124.htm"
+   "navSrc": "https://www.sec.gov/Archives/edgar/data/0001838126/000162828026081111/hlend-20261223.htm"
   },
   {
    "t": "OSCF",
@@ -759,8 +759,8 @@
    "fill": 1.0,
    "fillNote": "all eligible requests honored",
    "nav": [
-    22.12,
-    "2026-10-31"
+    22.07,
+    "2026-11-30"
    ],
    "bid": null,
    "twin": "OCSL",
@@ -784,7 +784,7 @@
     ]
    ],
    "src": "https://www.sec.gov/Archives/edgar/data/0001872371/000119312526504338/d192166dex99a1vii.htm",
-   "navSrc": "https://www.sec.gov/Archives/edgar/data/0001872371/000119312526475685/d146724d8k.htm"
+   "navSrc": "https://www.sec.gov/Archives/edgar/data/0001872371/000187237126000023/oscf-20261223.htm"
   },
   {
    "t": "KFIT",
@@ -898,6 +898,24 @@
   }
  ],
  "notes": [
+  {
+   "date": "2026-12-23",
+   "title": "HLEND: value per share slips to $24.29 at end of November, from $24.40 in October",
+   "body": "HPS Corporate Lending Fund's net asset value, what the fund says each share is worth, fell 11 cents in November, a bigger drop than October's 5 cents. The monthly payout holds at $0.199 a share (Class I), made up of $0.16 regular plus a $0.039 variable extra, paid around Jan. 29. For owners, the income is unchanged while the share value drifts lower.",
+   "tickers": [
+    "HLEND"
+   ],
+   "src": "https://www.sec.gov/Archives/edgar/data/0001838126/000162828026081111/hlend-20261223.htm"
+  },
+  {
+   "date": "2026-12-23",
+   "title": "OSCF: value per share slips to $22.07 at end of November, from $22.12 in October",
+   "body": "Oaktree Strategic Credit Fund's net asset value, what the fund says each share is worth, fell 5 cents, its third straight monthly dip. Debt rose to about 0.73x the fund's equity from 0.64x a month earlier, so gains and losses on its loans now weigh a little more on each share. The monthly payout stays at $0.16 a share (Class I), paid around Feb. 2.",
+   "tickers": [
+    "OSCF"
+   ],
+   "src": "https://www.sec.gov/Archives/edgar/data/0001872371/000187237126000023/oscf-20261223.htm"
+  },
   {
    "date": "2026-12-22",
    "title": "ASIF: value per share down to $26.54 at end of November, from $26.69 in September",
@@ -1239,26 +1257,6 @@
     "HLEND"
    ],
    "src": "https://altswire.com/blackrocks-hlend-shrinks-leverage-payout-as-tender-requests-top-cap/"
-  },
-  {
-   "date": "2026-10-27",
-   "title": "Blue Owl final Q3 tenders: OTIC paid 12.8% of each request, OCIC 29.8%",
-   "body": "Blue Owl's two big non-traded BDCs bought back $1.07 billion of shares in Q3: OCIC about $931 million (29.8% of what each investor asked for) and OTIC about $137 million (12.8%). NAV per share as of Sept. 30 was $9.17 for OCIC Class I and $9.85 for OTIC, up from $9.70 at OTIC in June. If you asked to leave either fund, most of your request was not filled and has to be resubmitted next quarter.",
-   "tickers": [
-    "OCIC",
-    "OTIC"
-   ],
-   "src": "https://altswire.com/blue-owl-bdcs-pay-1-07-billion-in-q3-tenders-as-otic-fills-12-8-of-requests/"
-  },
-  {
-   "date": "2026-10-27",
-   "title": "Ares Capital to buy MFIC for about $10.88 a share, 30% above its last close",
-   "body": "Each MFIC share would get about $1.21 in cash (paid by manager Ares Management) plus about $9.67 in ARCC stock, with the stock part reduced by a special dividend MFIC will pay before closing. The price is about 30% above MFIC's Oct. 26 close but below its preliminary book value of about $12.86 a share at Sept. 30. The deal needs an MFIC shareholder vote and is expected to close in the first half of 2027; ARCC holders would own about 95% of the combined fund.",
-   "tickers": [
-    "MFIC",
-    "ARCC"
-   ],
-   "src": "https://www.sec.gov/Archives/edgar/data/0001287750/000110465926118958/tm2628314d1_ex99-1.htm"
   }
  ],
  "pending_quarter": {}
